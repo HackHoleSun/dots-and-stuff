@@ -32,8 +32,6 @@ mason_lspconfig.setup({
         "emmet_language_server",
         "lua_ls",
     },
-    -- auto-install configured servers (with lspconfig)
-    automatic_installation = true, -- not the same as ensure_installed
 })
 
 mason_null_ls.setup({
@@ -43,6 +41,4 @@ mason_null_ls.setup({
         "pint",
         "blade_formatter",
     },
-    -- auto-install configured formatters & linters (with null-ls)
-    automatic_installation = true,
 })

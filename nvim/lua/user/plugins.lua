@@ -145,13 +145,13 @@ return {
     "williamboman/mason-lspconfig.nvim", -- bridges gap b/w mason & lspconfig
 
     -- formatting & linting
-   {
-       "nvimtools/none-ls.nvim",
-       config = function()
-           require("config._none-ls")
-       end,
-   },
-   "jayp0521/mason-null-ls.nvim", -- bridges gap b/w mason & null-ls
+    {
+        "nvimtools/none-ls.nvim",
+        config = function()
+            require("config._none-ls")
+        end,
+    },
+    "jayp0521/mason-null-ls.nvim", -- bridges gap b/w mason & null-ls
 
     "sheerun/vim-polyglot",
 
@@ -237,28 +237,6 @@ return {
                     },
                 },
             })
-        end,
-    },
-
-    {
-        "mfussenegger/nvim-dap",
-        config = function()
-            local dap = require("dap")
-
-            dap.adapters.php = {
-                type = "executable",
-                command = "node",
-                args = { "/home/fedigor/.local/share/nvim/mason/packages/php-debug-adapter/extension/out/phpDebug.js" },
-            }
-
-            dap.configurations.php = {
-                {
-                    type = "php",
-                    request = "launch",
-                    name = "Listen for Xdebug",
-                    port = 9003,
-                },
-            }
         end,
     },
 }

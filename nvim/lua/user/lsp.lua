@@ -58,7 +58,7 @@ local function get_js_on_attach()
     return on_attach
 end
 
-config.intelephense.setup({
+vim.lsp.config("intelephense", {
     capabilities = capabilities,
     on_attach = on_attach,
     init_options = {
@@ -67,7 +67,7 @@ config.intelephense.setup({
     },
 })
 
-config.html.setup({
+vim.lsp.config("html", {
     capabilities = capabilities,
     on_attach = on_attach,
     init_options = {
@@ -81,7 +81,7 @@ config.html.setup({
     filetypes = { "html", "blade" },
 })
 
-config.emmet_language_server.setup({
+vim.lsp.config("emmet_language_server", {
     filetypes = {
         "css",
         "html",
@@ -92,7 +92,7 @@ config.emmet_language_server.setup({
     },
 })
 
-config.ts_ls.setup({
+vim.lsp.config("ts_ls", {
     capabilities = capabilities,
     on_attach = get_js_on_attach(),
     settings = {
@@ -110,7 +110,7 @@ config.ts_ls.setup({
     },
 })
 
-config.eslint.setup({
+vim.lsp.config("eslint", {
     on_attach = function(client, bufnr)
         vim.api.nvim_create_autocmd("BufWritePre", {
             buffer = bufnr,
@@ -119,12 +119,12 @@ config.eslint.setup({
     end,
 })
 
-config.jsonls.setup({
+vim.lsp.config("jsonls", {
     capabilities = capabilities,
     on_attach = on_attach_with_format,
 })
 
-config.lua_ls.setup({
+vim.lsp.config("lua_ls", {
     capabilities = capabilities,
     on_attach = on_attach,
     settings = {
