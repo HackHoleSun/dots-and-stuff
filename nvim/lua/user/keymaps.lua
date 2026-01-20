@@ -11,7 +11,7 @@ local telescope = require("telescope")
 -- MISC
 keymap("n", "<leader><space>", "<cmd>noh<cr>", opts) -- remove highlight from search pattern
 keymap("i", "jj", "<ESC>", opts) -- exit insert mode
-keymap("n", "gf", "<cmd>edit <cfile><cr>", opts) -- open file on path (WIP)
+-- keymap("n", "gf", "<cmd>edit <cfile><cr>", opts) -- open file on path (WIP)
 keymap("n", "<leader>q", ":bp<bar>sp<bar>bn<bar>bd<CR>", opts) -- close buffer without closing window
 
 keymap("n", "<C-b>", "<cmd>NvimTreeFindFileToggle<cr>", opts) -- toggle NvimTree

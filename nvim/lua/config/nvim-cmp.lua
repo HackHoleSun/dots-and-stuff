@@ -21,6 +21,7 @@ cmp.setup({
             name = "nvim_lsp",
             max_item_count = 20,
         },
+        { name = "laravel" },
         { name = "nvim_lsp_signature_help" },
         { name = "nvim_lua" },
         { name = "buffer", max_item_count = 5, keyword_length = 5 },
