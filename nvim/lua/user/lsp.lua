@@ -158,3 +158,20 @@ vim.lsp.config("lua_ls", {
         },
     },
 })
+
+vim.lsp.config("kotlin_language_server", {
+    capabilities = capabilities,
+    on_attach = on_attach,
+    settings = {
+        kotlin = {
+            diagnostics = { enabled = false },
+            completion = {
+                snippets = { enabled = true },
+            },
+            externalSources = {
+                useKlsScheme = true,
+                autoConvertToKotlin = true,
+            },
+        },
+    },
+})

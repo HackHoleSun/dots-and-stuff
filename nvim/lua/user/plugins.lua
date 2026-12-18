@@ -99,7 +99,11 @@ return {
 
     {
         "startup-nvim/startup.nvim",
-        dependencies = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" },
+        dependencies = {
+            "nvim-telescope/telescope.nvim",
+            "nvim-lua/plenary.nvim",
+            "nvim-telescope/telescope-file-browser.nvim",
+        },
         config = function()
             require("config.startup")
         end,
@@ -152,8 +156,6 @@ return {
         end,
     },
     "jayp0521/mason-null-ls.nvim", -- bridges gap b/w mason & null-ls
-
-    "sheerun/vim-polyglot",
 
     {
         "j-hui/fidget.nvim",
@@ -214,13 +216,14 @@ return {
     {
         "adalessa/laravel.nvim",
         dependencies = {
-            "tpope/vim-dotenv",
             "MunifTanjim/nui.nvim",
             "nvim-lua/plenary.nvim",
             "nvim-neotest/nvim-nio",
-            "ravitemer/mcphub.nvim", -- optional
         },
-        cmd = { "Laravel" },
+        ft = { "php", "blade" },
+        event = {
+            "BufEnter composer.json",
+        },
         keys = {
             {
                 "<leader>ll",
@@ -293,6 +296,13 @@ return {
                 desc = "Laravel: Open Command Center",
             },
             {
+                "<leader>lu",
+                function()
+                    Laravel.commands.run("hub")
+                end,
+                desc = "Laravel Artisan hub",
+            },
+            {
                 "gf",
                 function()
                     local ok, res = pcall(function()
@@ -309,8 +319,8 @@ return {
                 noremap = true,
             },
         },
-        event = { "VeryLazy" },
         opts = {
+            eloquent_generate_doc_blocks = false,
             features = {
                 pickers = {
                     provider = "telescope", -- "snacks | telescope | fzf-lua | ui-select"
@@ -318,33 +328,4 @@ return {
             },
         },
     },
-
-    -- {
-    --     "adalessa/laravel.nvim",
-    --     version = "v2.2.1",
-    --     dependencies = {
-    --         "MunifTanjim/nui.nvim",
-    --     },
-    --     cmd = { "Sail", "Artisan", "Composer", "Npm", "Yarn", "Laravel" },
-    --     keys = {
-    --         { "<leader>la", ":Laravel artisan<cr>" },
-    --         { "<leader>lr", ":Laravel routes<cr>" },
-    --         { "<leader>lm", ":Laravel related<cr>" },
-    --     },
-    --     event = { "VeryLazy" },
-    --     config = function()
-    --         require("laravel").setup({
-    --             lsp_server = "intelephense",
-    --             features = {
-    --                 null_ls = {
-    --                     enable = false,
-    --                 },
-    --                 route_info = {
-    --                     enable = true,
-    --                     position = "right",
-    --                 },
-    --             },
-    --         })
-    --     end,
-    -- },
 }
