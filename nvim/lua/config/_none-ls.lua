@@ -29,6 +29,11 @@ null_ls.setup({
                 "ignore",
             },
         }),
+        formatting.ktlint.with({
+            args = function(params)
+                return { "--format", "--stdin", "--log-level=none", "--stdin-path=" .. params.bufname }
+            end,
+        }),
     },
     -- configure format on save
     on_attach = function(current_client, bufnr)
@@ -44,9 +49,50 @@ null_ls.setup({
                             return client.name == "null-ls"
                         end,
                         bufnr = bufnr,
+                        timeout_ms = 20000,
                     })
                 end,
             })
         end
+    end,
+})
+
+local ktlint_ns = vim.api.nvim_create_namespace("ktlint")
+
+local function run_ktlint(bufnr)
+    local bufname = vim.api.nvim_buf_get_name(bufnr)
+    local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
+
+    vim.system(
+        { "ktlint", "--reporter=json", "--log-level=none", "--stdin", "--stdin-path=" .. bufname },
+        { stdin = table.concat(lines, "\n") },
+        function(result)
+            local ok, parsed = pcall(vim.json.decode, result.stderr)
+            if not ok or not parsed then return end
+
+            local diags = {}
+            for _, file_output in ipairs(parsed) do
+                for _, err in ipairs(file_output.errors or {}) do
+                    table.insert(diags, {
+                        lnum = err.line - 1,
+                        col = (err.column or 1) - 1,
+                        message = err.message,
+                        severity = vim.diagnostic.severity.WARN,
+                        source = "ktlint",
+                    })
+                end
+            end
+
+            vim.schedule(function()
+                vim.diagnostic.set(ktlint_ns, bufnr, diags)
+            end)
+        end
+    )
+end
+
+vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
+    pattern = "*.kt",
+    callback = function(args)
+        run_ktlint(args.buf)
     end,
 })
