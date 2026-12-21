@@ -319,32 +319,12 @@ return {
         },
     },
 
-    -- {
-    --     "adalessa/laravel.nvim",
-    --     version = "v2.2.1",
-    --     dependencies = {
-    --         "MunifTanjim/nui.nvim",
-    --     },
-    --     cmd = { "Sail", "Artisan", "Composer", "Npm", "Yarn", "Laravel" },
-    --     keys = {
-    --         { "<leader>la", ":Laravel artisan<cr>" },
-    --         { "<leader>lr", ":Laravel routes<cr>" },
-    --         { "<leader>lm", ":Laravel related<cr>" },
-    --     },
-    --     event = { "VeryLazy" },
-    --     config = function()
-    --         require("laravel").setup({
-    --             lsp_server = "intelephense",
-    --             features = {
-    --                 null_ls = {
-    --                     enable = false,
-    --                 },
-    --                 route_info = {
-    --                     enable = true,
-    --                     position = "right",
-    --                 },
-    --             },
-    --         })
-    --     end,
-    -- },
+    -- For `plugins.lua` users.
+    {
+        "OXY2DEV/markview.nvim",
+        lazy = false,
+
+        -- Completion for `blink.cmp`
+        -- dependencies = { "saghen/blink.cmp" },
+    },
 }
